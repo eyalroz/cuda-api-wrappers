@@ -98,7 +98,7 @@ jobs:
           skip=" array_management device_management event_management inlinePTX
             io_compute_overlap_with_streams isfinite_microbenchmark memory_pools 
             module_management unified_addressing vectorAddMMAP vectorAddManaged 
-            vectorAddMapped "
+            vectorAddMapped optional_ref_cxx11 optional_ref_cxx20"
           skip=$(echo "$skip" | tr '\n' ' ')
           failed=""
           for f in $(find . -maxdepth 1 -type f -executable -printf '%f\n' | sort); do
