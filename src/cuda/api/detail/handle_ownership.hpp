@@ -25,10 +25,10 @@ struct contextualized_handle_t { context::handle_t context_handle; Handle handle
 template <typename Wrapper>
 struct handle_release_helper {
     using handle_type = typename Wrapper::handle_type;
-    static status_t release_nothrow(std::false_type, context::handle_t, handle_type handle) noexcept {
+    static status_t release_nothrow(false_type, context::handle_t, handle_type handle) noexcept {
         return Wrapper::release_handle(handle);
     }
-    static status_t release_nothrow(std::true_type, context::handle_t context_handle, handle_type handle) noexcept {
+    static status_t release_nothrow(true_type, context::handle_t context_handle, handle_type handle) noexcept {
         CAW_SET_SCOPE_CONTEXT(context_handle);
         return Wrapper::release_handle(handle);
     }
