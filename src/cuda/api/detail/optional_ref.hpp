@@ -154,16 +154,15 @@ public:
 	OPTREF_CONSTEXPR_CPP14 T* operator->() const { return &(value()); }
 	explicit constexpr operator bool() const noexcept { return has_value(); }
 
-	// Note: hidden friend comparisons - so that optional_ref conversions don't "infect"
-	// other comparison resolutions, when no side is an optional_ref already
-	// (see https://www.justsoftwaresolutions.co.uk/cplusplus/hidden-friends.html )
+	// Q: Should we make these hidden friend comparisons? That seems to work fine with GCC,
+	// not with MSVC (see also https://www.justsoftwaresolutions.co.uk/cplusplus/hidden-friends.html )
 
-	template <typename U> friend constexpr bool operator==(optional_ref const& lhs, U const& rhs) { return detail::equal(lhs, rhs); }
-	template <typename U> friend constexpr bool operator!=(optional_ref const& lhs, U const& rhs) { return not detail::equal(lhs, rhs); }
-	template <typename U> friend constexpr bool operator< (optional_ref const& lhs, U const& rhs) { return detail::less(lhs, rhs); }
-	template <typename U> friend constexpr bool operator<=(optional_ref const& lhs, U const& rhs) { return detail::less(lhs, rhs) or detail::equal(lhs, rhs); }
-	template <typename U> friend constexpr bool operator> (optional_ref const& lhs, U const& rhs) { return detail::greater(lhs, rhs); }
-	template <typename U> friend constexpr bool operator>=(optional_ref const& lhs, U const& rhs) { return detail::greater(lhs, rhs) or detail::equal(lhs, rhs); }
+	template <typename U> constexpr bool operator==(U const& rhs) const { return detail::equal(*this, rhs); }
+	template <typename U> constexpr bool operator!=(U const& rhs) const { return not detail::equal(*this, rhs); }
+	template <typename U> constexpr bool operator< (U const& rhs) const { return detail::less(*this, rhs); }
+	template <typename U> constexpr bool operator<=(U const& rhs) const { return detail::less(*this, rhs) or detail::equal(*this, rhs); }
+	template <typename U> constexpr bool operator> (U const& rhs) const { return detail::greater(*this, rhs); }
+	template <typename U> constexpr bool operator>=(U const& rhs) const { return detail::greater(*this, rhs) or detail::equal(*this, rhs); }
 
 #if __cplusplus >= 202002L
 	template <std::three_way_comparable_with<T> U>
