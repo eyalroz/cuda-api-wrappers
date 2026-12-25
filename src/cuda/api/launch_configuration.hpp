@@ -93,7 +93,7 @@ struct launch_configuration_t {
 	 * perform independent "preamble" tasks concurrently with the execution of its
 	 * antecedents on the stream.
 	 */
-	bool programmatically_dependent_launch { true };
+	bool programmatically_dependent_launch { false };
 
 	/**
 	 * If this is specified, the pointed-to event will trigger once all kernel threads
