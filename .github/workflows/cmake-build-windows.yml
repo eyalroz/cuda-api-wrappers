@@ -35,18 +35,23 @@ jobs:
             shell: "powershell"
             os-type: "windows"
             cmake-platform-flag: "-A x64"
-          - os: windows-2025
-            cuda: "13.3.1"
-            visual-studio: "Visual Studio 18 2026"
-            shell: "powershell"
-            os-type: "windows"
-            cmake-platform-flag: "-A x64"
-          - os: windows-2025
-            cuda: "13.2.1"
-            visual-studio: "Visual Studio 18 2026"
-            shell: "powershell"
-            os-type: "windows"
-            cmake-platform-flag: "-A x64"
+# On the following two combinations, NVCC fails - because cudafe++ crashes due to an access violation!
+# during CMake configuration:
+#
+#   CUDACOMPILE : nvcc error : 'cudafe++' died with status 0xC0000005
+#
+#          - os: windows-2025
+#            cuda: "13.3.1"
+#            visual-studio: "Visual Studio 18 2026"
+#            shell: "powershell"
+#            os-type: "windows"
+#            cmake-platform-flag: "-A x64"
+#          - os: windows-2025
+#            cuda: "13.2.1"
+#            visual-studio: "Visual Studio 18 2026"
+#            shell: "powershell"
+#            os-type: "windows"
+#            cmake-platform-flag: "-A x64"
           - os: windows-2022
             cuda: "13.1.2"
             visual-studio: "Visual Studio 17 2022"
